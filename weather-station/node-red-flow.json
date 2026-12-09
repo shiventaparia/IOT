@@ -1,0 +1,90 @@
+[
+  {
+    "id": "weatherflow",
+    "type": "tab",
+    "label": "Weather station"
+  },
+  {
+    "id": "weatherin",
+    "z": "weatherflow",
+    "type": "mqtt in",
+    "name": "AWS weather readings",
+    "topic": "home/weather",
+    "qos": "0",
+    "datatype": "json",
+    "broker": "weatheraws",
+    "x": 150,
+    "y": 120,
+    "wires": [
+      [
+        "weathercheck"
+      ]
+    ]
+  },
+  {
+    "id": "weathercheck",
+    "z": "weatherflow",
+    "type": "function",
+    "name": "Validate DHT11 readings",
+    "func": "const p=msg.payload;\nif (!p || !Number.isFinite(p.temperature) || !Number.isFinite(p.humidity) || p.humidity<0 || p.humidity>100) {node.warn(\"Invalid weather reading\");return null;}\nmsg.payload=JSON.stringify({temperature:p.temperature,humidity:p.humidity});\nreturn msg;",
+    "outputs": 1,
+    "x": 405,
+    "y": 120,
+    "wires": [
+      [
+        "weatherout"
+      ]
+    ]
+  },
+  {
+    "id": "weatherout",
+    "z": "weatherflow",
+    "type": "mqtt out",
+    "name": "ThingsBoard telemetry",
+    "topic": "v1/devices/me/telemetry",
+    "qos": "1",
+    "retain": "false",
+    "broker": "weathertb",
+    "x": 655,
+    "y": 120,
+    "wires": []
+  },
+  {
+    "id": "weatheraws",
+    "type": "mqtt-broker",
+    "name": "AWS bridge",
+    "broker": "REPLACE_WITH_AWS_ATS_ENDPOINT",
+    "port": "8883",
+    "clientid": "weather-aws-bridge",
+    "usetls": true,
+    "tls": "weathertlsaws",
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true
+  },
+  {
+    "id": "weathertb",
+    "type": "mqtt-broker",
+    "name": "ThingsBoard device",
+    "broker": "mqtt.thingsboard.cloud",
+    "port": "8883",
+    "clientid": "weather-tb-bridge",
+    "usetls": true,
+    "tls": "weathertlstb",
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true
+  },
+  {
+    "id": "weathertlsaws",
+    "type": "tls-config",
+    "name": "aws verified TLS",
+    "verifyservercert": true
+  },
+  {
+    "id": "weathertlstb",
+    "type": "tls-config",
+    "name": "tb verified TLS",
+    "verifyservercert": true
+  }
+]
