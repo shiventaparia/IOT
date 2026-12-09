@@ -1,0 +1,5 @@
+gridster { background: radial-gradient(ellipse at top left, #bde9e3, transparent 55%), linear-gradient(145deg, #edf6f7, #cbdbe9) !important; }
+gridster-item { border-radius: 18px !important; overflow: hidden; box-shadow: 0 4px 14px rgba(23,61,78,.15); border-top: 4px solid #198b91; }
+gridster-item:nth-of-type(2) { border-top-color: #4683b9; }
+gridster-item:nth-of-type(3) { border-top-color: #226477; }
+gridster-item:nth-of-type(4) { border-top-color: #c98a43; }
