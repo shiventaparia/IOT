@@ -1,0 +1,188 @@
+{
+  "title": "ESP32 Weather Station • Telemetry",
+  "configuration": {
+    "widgets": {
+      "10000000-0000-4000-8000-000000000001": {
+        "id": "10000000-0000-4000-8000-000000000001",
+        "typeFullFqn": "system.cards.simple_card",
+        "type": "latest",
+        "sizeX": 12,
+        "sizeY": 5,
+        "row": 0,
+        "col": 0,
+        "config": {
+          "title": "Temperature",
+          "showTitle": true,
+          "backgroundColor": "#ffffff",
+          "color": "#153744",
+          "padding": "16px",
+          "useDashboardTimewindow": true,
+          "datasources": [
+            {
+              "type": "entity",
+              "entityAliasId": "10000000-0000-4000-8000-000000000004",
+              "dataKeys": [
+                {
+                  "name": "temperature",
+                  "type": "timeseries",
+                  "label": "Temperature",
+                  "color": "#00897b",
+                  "units": "°C",
+                  "decimals": 1,
+                  "settings": {}
+                }
+              ]
+            }
+          ],
+          "settings": {},
+          "actions": {}
+        }
+      },
+      "10000000-0000-4000-8000-000000000002": {
+        "id": "10000000-0000-4000-8000-000000000002",
+        "typeFullFqn": "system.cards.simple_card",
+        "type": "latest",
+        "sizeX": 12,
+        "sizeY": 5,
+        "row": 0,
+        "col": 12,
+        "config": {
+          "title": "Relative humidity",
+          "showTitle": true,
+          "backgroundColor": "#ffffff",
+          "color": "#153744",
+          "padding": "16px",
+          "useDashboardTimewindow": true,
+          "datasources": [
+            {
+              "type": "entity",
+              "entityAliasId": "10000000-0000-4000-8000-000000000004",
+              "dataKeys": [
+                {
+                  "name": "humidity",
+                  "type": "timeseries",
+                  "label": "Relative humidity",
+                  "color": "#2477ae",
+                  "units": "%",
+                  "decimals": 1,
+                  "settings": {}
+                }
+              ]
+            }
+          ],
+          "settings": {},
+          "actions": {}
+        }
+      },
+      "10000000-0000-4000-8000-000000000003": {
+        "id": "10000000-0000-4000-8000-000000000003",
+        "typeFullFqn": "system.charts.line_chart",
+        "type": "timeseries",
+        "sizeX": 24,
+        "sizeY": 9,
+        "row": 5,
+        "col": 0,
+        "config": {
+          "title": "Temperature & humidity trends",
+          "showTitle": true,
+          "backgroundColor": "#ffffff",
+          "color": "#153744",
+          "padding": "16px",
+          "useDashboardTimewindow": true,
+          "datasources": [
+            {
+              "type": "entity",
+              "entityAliasId": "10000000-0000-4000-8000-000000000004",
+              "dataKeys": [
+                {
+                  "name": "temperature",
+                  "type": "timeseries",
+                  "label": "Temperature",
+                  "color": "#00897b",
+                  "units": "°C",
+                  "decimals": 1,
+                  "settings": {}
+                },
+                {
+                  "name": "humidity",
+                  "type": "timeseries",
+                  "label": "Relative humidity",
+                  "color": "#2477ae",
+                  "units": "%",
+                  "decimals": 1,
+                  "settings": {}
+                }
+              ]
+            }
+          ],
+          "settings": {},
+          "actions": {}
+        }
+      }
+    },
+    "states": {
+      "default": {
+        "name": "Weather",
+        "root": true,
+        "layouts": {
+          "main": {
+            "widgets": {
+              "10000000-0000-4000-8000-000000000001": {
+                "sizeX": 12,
+                "sizeY": 5,
+                "row": 0,
+                "col": 0
+              },
+              "10000000-0000-4000-8000-000000000002": {
+                "sizeX": 12,
+                "sizeY": 5,
+                "row": 0,
+                "col": 12
+              },
+              "10000000-0000-4000-8000-000000000003": {
+                "sizeX": 24,
+                "sizeY": 9,
+                "row": 5,
+                "col": 0
+              }
+            },
+            "gridSettings": {
+              "columns": 24,
+              "margin": 12,
+              "backgroundColor": "#e3f1f3"
+            }
+          }
+        }
+      }
+    },
+    "entityAliases": {
+      "10000000-0000-4000-8000-000000000004": {
+        "id": "10000000-0000-4000-8000-000000000004",
+        "alias": "Station",
+        "filter": {
+          "type": "deviceSearchQuery",
+          "resolveMultiple": false,
+          "deviceTypes": [],
+          "deviceNameFilter": "Weather station"
+        }
+      }
+    },
+    "filters": {},
+    "timewindow": {
+      "selectedTab": 0,
+      "realtime": {
+        "realtimeType": 0,
+        "interval": 10000,
+        "timewindowMs": 3600000
+      },
+      "aggregation": {
+        "type": "AVG",
+        "limit": 500
+      }
+    },
+    "settings": {
+      "showTitle": true,
+      "showDashboardTimewindow": true
+    }
+  }
+}

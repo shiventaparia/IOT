@@ -1,5 +1,7 @@
 # ESP32 weather station
 
+[![Firmware build and telemetry checks](https://github.com/shiventaparia/IOT/actions/workflows/weather-station.yml/badge.svg)](https://github.com/shiventaparia/IOT/actions/workflows/weather-station.yml)
+
 Every five seconds, the ESP32 samples a DHT11 and updates a 320 × 240 display. A separate Node-RED process forwards readings from AWS IoT Core to ThingsBoard. MQTTX lets you inspect the AWS messages independently of the dashboard.
 
 [Original ThingsBoard dashboard](https://thingsboard.cloud/dashboards/all/a8a7c990-8b7c-11f1-8b3b-037118875eb0) · [Node-RED flow](node-red-flow.json) · [Firmware](WeatherStation/WeatherStation.ino)
@@ -7,6 +9,10 @@ Every five seconds, the ESP32 samples a DHT11 and updates a 320 × 240 display. 
 ![Original ThingsBoard weather station export](dashboard.png)
 
 The image comes from the original December 2026 PDF export. The dashboard requires tenant access. The gauges can retain old readings while the one-hour chart is empty. Check **Latest telemetry** timestamps to establish freshness. The existing RESTART widget requires a separate RPC handler that this firmware does not implement.
+
+## Reuse the dashboard
+
+Download [the portable telemetry dashboard](dashboard.json) and import it from the ThingsBoard Dashboards page. Edit the **Station** entity alias to select your device if its name differs from **Weather station**. Save and verify both readings against the device timestamp. The template contains two latest-value cards and an hourly trend chart. It is an independent reconstruction for other tenants. The image above shows the original cloud layout, including its additional controls. Import compatibility still needs a live check.
 
 ## Data path
 
